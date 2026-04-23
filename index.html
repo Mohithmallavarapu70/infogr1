@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Infographic: The Role of the Project Manager | Leadership & Accountability</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font: Inter + fallback -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f7;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            line-height: 1.45;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* main infographic card – looks like a premium poster */
+        .infographic-container {
+            max-width: 1280px;
+            width: 100%;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* inner content padding */
+        .infographic-content {
+            padding: 2.2rem 2rem 2rem 2rem;
+        }
+
+        /* TITLE + SUBTITLE */
+        .title-section {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 3px solid #f0b429;
+            display: inline-block;
+            width: 100%;
+        }
+        .main-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1B3B6F, #2A5F8F);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .subhead {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #4a627a;
+            letter-spacing: 0.3px;
+            border-top: 2px solid #e9edf2;
+            display: inline-block;
+            padding-top: 0.6rem;
+        }
+
+        /* 3-COLUMN GRID (planning, communication, adaptability) */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .pillar-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1.2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #eef2f8;
+        }
+        .pillar-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.12);
+            border-color: #cddfe7;
+        }
+
+        .pillar-icon {
+            font-size: 2.4rem;
+            background: #f0f4fa;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+        .pillar-card:nth-child(1) .pillar-icon { color: #1E6F5C; background: #e0f2ef; }
+        .pillar-card:nth-child(2) .pillar-icon { color: #E68A2E; background: #feefe1; }
+        .pillar-card:nth-child(3) .pillar-icon { color: #3A6EA5; background: #e2edf9; }
+
+        .pillar-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+            letter-spacing: -0.3px;
+        }
+        .pillar-card:nth-child(1) .pillar-title { color: #1E6F5C; }
+        .pillar-card:nth-child(2) .pillar-title { color: #E68A2E; }
+        .pillar-card:nth-child(3) .pillar-title { color: #3A6EA5; }
+
+        .pillar-list {
+            list-style: none;
+            margin: 0.8rem 0 1rem 0;
+        }
+        .pillar-list li {
+            margin-bottom: 0.65rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            color: #2c3e4f;
+        }
+        .pillar-list li i {
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+            color: #4b7b9d;
+        }
+        .accountability-note {
+            background: #F9FBFD;
+            padding: 0.7rem 0.9rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            border-left: 4px solid;
+            font-weight: 500;
+        }
+        .accountability-note i {
+            margin-right: 6px;
+            font-size: 0.8rem;
+        }
+        .pillar-card:nth-child(1) .accountability-note { border-left-color: #1E6F5C; background: #F0F8F6; }
+        .pillar-card:nth-child(2) .accountability-note { border-left-color: #E68A2E; background: #FEF7EF; }
+        .pillar-card:nth-child(3) .accountability-note { border-left-color: #3A6EA5; background: #EEF4FA; }
+
+        /* CASE STUDY SECTION (two columns: weak vs strong) */
+        .case-study {
+            margin: 2rem 0 2rem 0;
+            background: #F8FAFE;
+            border-radius: 1.8rem;
+            padding: 1.8rem 1.8rem 2rem;
+            border: 1px solid #E2EAF1;
+        }
+        .case-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            color: #1f3b4c;
+        }
+        .case-title i {
+            font-size: 1.8rem;
+            color: #2c7da0;
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+        }
+        .lead-card {
+            border-radius: 1.4rem;
+            padding: 1.3rem 1.3rem 1.6rem;
+            background: white;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+        .weak-lead {
+            border-top: 6px solid #dc7f6b;
+            background: #fffbf9;
+        }
+        .strong-lead {
+            border-top: 6px solid #48a88f;
+            background: #f9fefc;
+        }
+        .lead-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        .weak-lead .lead-header { color: #bb5e49; }
+        .strong-lead .lead-header { color: #2c7f68; }
+        .lead-detail {
+            font-size: 0.9rem;
+            margin-bottom: 0.9rem;
+            padding-left: 0.3rem;
+        }
+        .lead-detail strong {
+            font-weight: 700;
+            display: inline-block;
+            min-width: 85px;
+        }
+        .lesson-badge {
+            background: #f0f2f5;
+            padding: 0.6rem 1rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            font-style: italic;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .weak-lead .lesson-badge { border-left: 3px solid #dc7f6b; background: #fff4f0; }
+        .strong-lead .lesson-badge { border-left: 3px solid #48a88f; background: #e9f6f2; }
+
+        /* bottom line callout */
+        .bottom-line {
+            background: linear-gradient(120deg, #1C2E44 0%, #132433 100%);
+            border-radius: 1.5rem;
+            padding: 1.5rem 2rem;
+            color: white;
+            margin: 1.8rem 0 1.5rem;
+            text-align: center;
+        }
+        .bottom-line h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.2px;
+        }
+        .bottom-line p {
+            font-size: 0.98rem;
+            opacity: 0.92;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+
+        /* footer: LO3 reflection */
+        .footer-reflection {
+            border-top: 1px solid #dce5ec;
+            margin-top: 1rem;
+            padding-top: 1.2rem;
+            font-size: 0.75rem;
+            color: #54708f;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .footer-left i {
+            margin-right: 4px;
+        }
+        .footer-right {
+            font-weight: 500;
+        }
+
+        @media (max-width: 850px) {
+            .infographic-content {
+                padding: 1.5rem;
+            }
+            .pillars-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .main-title {
+                font-size: 1.9rem;
+            }
+            .bottom-line p {
+                max-width: 100%;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0.2in;
+            }
+            .infographic-container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .pillar-card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="infographic-container">
+    <div class="infographic-content">
+        <!-- TITLE AREA -->
+        <div class="title-section">
+            <h1 class="main-title">⚖️ THE BALANCING ACT <br> How Effective Project Managers Drive Success</h1>
+            <div class="subhead">More than just schedules — leadership, accountability & agile agility</div>
+        </div>
+
+        <!-- 3 PILLARS: PLANNING | COMMUNICATION | ADAPTABILITY -->
+        <div class="pillars-grid">
+            <!-- PLANNING -->
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-calendar-check"></i></div>
+                <div class="pillar-title">Planning</div>
+                <ul class="pillar-list">
+                    <li><i class="fas fa-check-circle"></i> Define clear scope & deliverables</li>
+                    <li><i class="fas fa-check-circle"></i> Break work into manageable tasks (WBS)</li>
+                    <li><i class="fas fa-check-circle"></i> Set realistic timelines & budgets</li>
+                    <li><i class="fas fa-check-circle"></i> Identify risks before they become issues</li>
+                </ul>
+                <div class="accountability-note">
+                    <i class="fas fa-gavel"></i> <strong>Accountability check:</strong> Great PMs don't just create the plan – they own it. When a deadline slips, they ask “How do we recover?” not “Who did this?”
+                </div>
+            </div>
+
+            <!-- COMMUNICATION -->
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-comments"></i></div>
+                <div class="pillar-title">Communication</div>
+                <ul class="pillar-list">
+                    <li><i class="fas fa-check-circle"></i> Regular status updates (right level of detail)</li>
+                    <li><i class="fas fa-check-circle"></i> Active listening with stakeholders</li>
+                    <li><i class="fas fa-check-circle"></i> Document decisions & action items</li>
+                    <li><i class="fas fa-check-circle"></i> Tailor style for execs, team, and clients</li>
+                </ul>
+                <div class="accountability-note">
+                    <i class="fas fa-bullhorn"></i> <strong>Accountability check:</strong> Strong PMs communicate bad news early. Hiding problems until the last minute destroys trust.
+                </div>
+            </div>
+
+            <!-- ADAPTABILITY -->
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-sync-alt"></i></div>
+                <div class="pillar-title">Adaptability</div>
+                <ul class="pillar-list">
+                    <li><i class="fas fa-check-circle"></i> Monitor progress against baseline</li>
+                    <li><i class="fas fa-check-circle"></i> Adjust resources when priorities shift</li>
+                    <li><i class="fas fa-check-circle"></i> Facilitate trade-off decisions (scope/time/cost)</li>
+                    <li><i class="fas fa-check-circle"></i> Run retrospectives to learn & improve</li>
+                </ul>
+                <div class="accountability-note">
+                    <i class="fas fa-chart-line"></i> <strong>Accountability check:</strong> Adaptability isn't chaos – disciplined flexibility. Change requests need impact analysis, not knee-jerk reactions.
+                </div>
+            </div>
+        </div>
+
+        <!-- REAL-WORLD EXAMPLE: CPT / WORKPLACE EXPERIENCE -->
+        <div class="case-study">
+            <div class="case-title">
+                <i class="fas fa-briefcase"></i> 
+                <span>📱 Case Study – Mobile App Development Project (CPT Experience)</span>
+            </div>
+            <div class="comparison-grid">
+                <!-- WEAK PROJECT LEADERSHIP -->
+                <div class="lead-card weak-lead">
+                    <div class="lead-header">
+                        <i class="fas fa-thumbs-down"></i> Weak Project Leadership
+                    </div>
+                    <div class="lead-detail"><strong>Situation:</strong> Client requested a new feature 2 weeks before launch.</div>
+                    <div class="lead-detail"><strong>PM's Response:</strong> “Sure, we can add that.” (No impact analysis, no trade-off discussion)</div>
+                    <div class="lead-detail"><strong>Outcome:</strong> Team worked 60-hour weeks. Original features broke. Launch delayed 3 weeks. Client unhappy due to bugs & burnout.</div>
+                    <div class="lesson-badge">
+                        <i class="fas fa-chalkboard-user"></i> <strong>Lesson:</strong> Saying “yes” without planning is weak leadership. No accountability → chaos.
+                    </div>
+                </div>
+                <!-- STRONG PROJECT LEADERSHIP -->
+                <div class="lead-card strong-lead">
+                    <div class="lead-header">
+                        <i class="fas fa-thumbs-up"></i> Strong Project Leadership
+                    </div>
+                    <div class="lead-detail"><strong>Situation:</strong> Same request – new feature during final sprint.</div>
+                    <div class="lead-detail"><strong>PM's Response:</strong> “Let me assess the trade-offs and provide options.” Impact analysis performed.</div>
+                    <div class="lead-detail"><strong>Outcome:</strong> PM communicated: “Adding this moves launch by 2 weeks OR we cut a low-priority feature.” Client chose to delay. Project launched stable. Trust increased.</div>
+                    <div class="lesson-badge">
+                        <i class="fas fa-leaf"></i> <strong>Lesson:</strong> Balancing stakeholder wants with team reality is true accountability. Transparent adaptability builds credibility.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM LINE: INTEGRATION OF THREE SKILLS -->
+        <div class="bottom-line">
+            <h3><i class="fas fa-chalkboard-user"></i> The Bottom Line</h3>
+            <p>Effective Project Managers don't choose between planning, communication, and adaptability – they integrate all three. <strong>Planning</strong> provides direction. <strong>Communication</strong> builds alignment. <strong>Adaptability</strong> navigates uncertainty. Use all three, and you don't just complete projects – you build trust.</p>
+        </div>
+
+        <!-- FOOTER WITH LO3 REFLECTION + SUBMISSION INFO -->
+        <div class="footer-reflection">
+            <div class="footer-left">
+                <i class="fas fa-clipboard-list"></i> LO3 Reflection: Leadership is accountability in action. A PM who plans, communicates transparently, and adapts with discipline transforms challenges into opportunities.
+            </div>
+            <div class="footer-right">
+                <i class="fas fa-file-pdf"></i> Submitted as PDF | [Your Name/ID] | April 2026
+            </div>
+        </div>
+        <!-- subtle note for due date compliance -->
+        <div style="text-align: right; font-size: 0.65rem; margin-top: 0.8rem; color: #8da3bd;">
+            <i class="far fa-calendar-alt"></i> Due: Sunday, April 26, 2026 — Infographic Assignment (LO3)
+        </div>
+    </div>
+</div>
+</body>
+</html>
